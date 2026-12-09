@@ -1,67 +1,191 @@
-# FocusFlow --- Frontend
+# FocusFlow – Productivity & Pomodoro Application
 
-FocusFlow is a full-stack productivity application built around task
-management, weekly planning, Pomodoro focus sessions, and ambient music.
+**FocusFlow** is a full-stack productivity application designed to help users organize their tasks, plan their week, manage focused work sessions, and stay productive with ambient music.
 
-This repository contains the React + Vite frontend.
+It combines task management, category-based organization, weekly productivity goals, and a customizable Pomodoro timer into a single workspace.
 
-## Live Application
+The application is built using **React, ASP.NET Core Web API, Entity Framework Core, and PostgreSQL**, with the frontend and backend deployed independently.
 
-**Live app:** https://pomodoro-frontend-prithabose31.vercel.app
+## 🚀 Live Demo
 
-## Related Repository
+| Resource | Link |
+|---|---|
+| 🌐 Live Application | [FocusFlow](https://focusflowapp.up.railway.app) |
+| 💻 Frontend Repository | [pomodoro-frontend](https://github.com/prithabose31/pomodoro-frontend) |
+| ⚙️ Backend Repository | [pomodoro-backend](https://github.com/prithabose31/pomodoro-backend) |
 
-**Backend:** https://github.com/prithabose31/pomodoro-backend
+Create an account using the Sign Up page to explore the application.
 
-## Features
+---
 
--   User registration and login
--   Cookie-based authentication flow with access and refresh tokens
--   Home dashboard with productivity statistics
--   Task board with status-based columns
--   Task creation, editing, and deletion
--   Subtasks
--   Task categories with custom emoji and color
--   Category detail pages
--   Weekly planning and weekly task goals
--   Pomodoro timer with configurable:
-    -   Work duration
-    -   Break duration
-    -   Number of cycles
--   Task-linked Pomodoro sessions
--   Focus-time tracking
--   Browser notifications and timer sounds
--   Pomodoro history
--   Persistent music player across logged-in pages
--   Ambient playlists
--   YouTube search and playback
--   Responsive warm-pastel UI
+## ✨ Features
 
-## Tech Stack
+### 1. User Authentication
+- User registration and login.
+- Secure authentication using JWT-based access and refresh tokens.
+- HTTP-only cookies for token handling.
+- Automatic authentication state restoration.
+- Logout functionality.
 
--   React 19
--   Vite
--   React Router
--   Zustand
--   Axios
--   Tailwind CSS
--   YouTube embedded player / YouTube Data API integration
--   Railway for deployment
+### 2. Productivity Dashboard
+- Centralized overview of tasks and productivity.
+- Track completed and pending tasks.
+- Monitor focus time and weekly productivity goals.
+- Quick navigation to different sections of the application.
 
-The frontend package configuration defines Vite development/build
-scripts and uses React, React Router, Zustand, Axios, and Tailwind CSS.
+### 3. Task Management
+- Create, update, and delete tasks.
+- Organize tasks using different statuses:
+  - New
+  - Backlog
+  - In Progress
+  - On Hold
+  - Done
+- Associate tasks with specific categories.
+- Break larger tasks into smaller subtasks.
+- Track time spent working on individual tasks.
+- Set weekly focus-time goals for tasks.
 
-## Application Structure
+### 4. Category Management
+- Create custom categories to organize tasks.
+- Customize categories with names, descriptions, emojis, and colors.
+- Edit and delete existing categories.
+- View individual category details and associated tasks.
+- Track category-wise productivity.
 
-``` text
+### 5. Weekly Planning & Productivity Tracking
+- Set weekly focus-time targets for individual tasks.
+- Track accumulated focus time.
+- Monitor progress against weekly goals.
+- Review productivity through dashboard insights.
+
+### 6. Pomodoro Timer
+- Customizable focus and break durations.
+- Configure the number of Pomodoro cycles.
+- Start, pause, resume, stop, and skip timer sessions.
+- Associate focus sessions with specific tasks.
+- Automatically track completed focus time.
+- Maintain Pomodoro session history.
+- Browser notifications and audio cues for timer transitions, subject to browser permissions.
+
+### 7. Ambient Music Player
+- Integrated music player accessible across authenticated pages.
+- Browse ambient playlists.
+- Search and play music through YouTube.
+- Collapse the music player while continuing playback.
+- Persistent player experience while navigating between application pages.
+
+### 8. User Interface
+- Clean and responsive interface.
+- Pastel-inspired visual design.
+- Shared navigation across application pages.
+- Dedicated pages for task management, categories, and Pomodoro sessions.
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based UI development |
+| Vite | Frontend build tool and development server |
+| JavaScript | Application logic |
+| React Router | Client-side routing |
+| Zustand | Global state management |
+| Axios | HTTP communication with backend |
+| Tailwind CSS | Styling and responsive layouts |
+| YouTube IFrame Player API | Music playback |
+
+### Backend
+
+| Technology | Purpose |
+|---|---|
+| C# | Backend programming language |
+| ASP.NET Core 8 Web API | REST API development |
+| Entity Framework Core 8 | ORM and database operations |
+| PostgreSQL | Relational database |
+| Npgsql | PostgreSQL database provider |
+| JWT | Authentication |
+| HTTP-only Cookies | Secure token handling |
+| Swagger / OpenAPI | API documentation |
+| Docker | Containerization |
+
+### Deployment & Infrastructure
+
+| Technology | Purpose |
+|---|---|
+| Vercel | Frontend hosting |
+| Railway | Backend hosting and database infrastructure |
+| GitHub | Version control and source code management |
+
+---
+
+## 🏗️ Application Architecture
+
+FocusFlow follows a client-server architecture with a React frontend communicating with an ASP.NET Core Web API.
+
+The backend follows a layered architecture that separates API endpoints, business logic, and data access responsibilities.
+
+### Architecture Overview
+
+\`\`\`text
+             USER
+               |
+               v
+    +-----------------------+
+    |     React Frontend    |
+    |                       |
+    | Pages & Components    |
+    | Zustand Stores        |
+    | Axios API Client      |
+    +-----------+-----------+
+                |
+                | HTTP Requests
+                | JSON / Cookies
+                v
+    +-----------------------+
+    |   ASP.NET Core API    |
+    |                       |
+    | Controllers           |
+    |                       |
+    | Service Layer         |
+    |                       |
+    | Data Access Layer     |
+    +-----------+-----------+
+                |
+                | Entity Framework Core
+                v
+    +-----------------------+
+    |      PostgreSQL       |
+    |                       |
+    | Users                 |
+    | Tasks                 |
+    | Categories            |
+    | Subtasks              |
+    | Pomodoro Sessions     |
+    +-----------------------+
+\`\`\`
+
+### Frontend Architecture
+
+The frontend is organized into reusable components, feature-specific pages, API services, and Zustand stores.
+
+\`\`\`text
 src/
+│
+├── assets/
+│
 ├── components/
 │   ├── categories/
 │   ├── layout/
 │   ├── music/
 │   ├── tasks/
 │   └── timer/
+│
 ├── hooks/
+│
 ├── pages/
 │   ├── Login
 │   ├── SignUp
@@ -70,125 +194,248 @@ src/
 │   ├── CategoryDetail
 │   ├── TaskBoard
 │   └── Pomodoro
+│
 ├── services/
-│   ├── api.js
-│   ├── authService.js
-│   ├── categoryService.js
-│   ├── taskService.js
-│   └── pomodoroService.js
+│
 ├── store/
-└── App.jsx
-```
+│   ├── authStore.js
+│   ├── categoryStore.js
+│   ├── musicStore.js
+│   ├── taskStore.js
+│   └── timerStore.js
+│
+├── App.jsx
+├── index.css
+└── main.jsx
+\`\`\`
 
-## Main Routes
+### State Management
 
-  Route               Purpose
-  ------------------- ----------------------------
-  `/login`            Login
-  `/signup`           Create an account
-  `/home`             Productivity dashboard
-  `/categories`       Manage categories
-  `/categories/:id`   View and manage a category
-  `/tasks`            Task board
-  `/pomodoro`         Pomodoro timer
+Zustand is used for global state management.
 
-The application routing and the global music player are defined in
-`src/App.jsx`.
+Separate stores manage different application responsibilities:
 
-## API Configuration
+- **authStore:** Authentication and current user state.
+- **categoryStore:** Category data and operations.
+- **taskStore:** Task management and task-related operations.
+- **timerStore:** Pomodoro timer state and session management.
+- **musicStore:** Music player state.
 
-The frontend uses Axios with:
+### Timer Implementation
 
-``` text
-VITE_API_BASE_URL
-```
+The Pomodoro timer uses a timestamp-based approach to calculate the remaining time instead of relying exclusively on decrementing a counter at fixed intervals.
 
-The API client appends `/api` automatically.
+This helps maintain timer accuracy when browser execution is delayed, such as when the application runs in a background tab.
 
-Example local `.env`:
+### Persistent Music Playback
 
-``` env
-VITE_API_BASE_URL=https://localhost:7252
-```
+The global music player is rendered across authenticated pages. Its embedded YouTube player remains mounted when the player interface is collapsed, allowing music to continue playing while navigating through the application.
 
-For production, configure `VITE_API_BASE_URL` in the deployment
-environment rather than committing environment files.
+---
 
-## Local Development
+## 📂 Application Routes
+
+| Route | Description |
+|---|---|
+| `/login` | User login |
+| `/signup` | User registration |
+| `/home` | Productivity dashboard |
+| `/categories` | Category management |
+| `/categories/:id` | Individual category details |
+| `/tasks` | Task management board |
+| `/pomodoro` | Pomodoro timer |
+
+---
+
+## ⚙️ Getting Started
+
+Follow these instructions to run the frontend application locally.
 
 ### Prerequisites
 
--   Node.js
--   npm
--   Running FocusFlow backend
+Make sure you have the following installed:
 
-### Install dependencies
+- [Node.js](https://nodejs.org/)
+- npm
+- Git
+- A running instance of the FocusFlow backend
 
-``` bash
+### 1. Clone the Repository
+
+\`\`\`bash
+git clone https://github.com/prithabose31/pomodoro-frontend.git
+\`\`\`
+
+Navigate to the project directory:
+
+\`\`\`bash
+cd pomodoro-frontend
+\`\`\`
+
+### 2. Install Dependencies
+
+\`\`\`bash
 npm install
-```
+\`\`\`
 
-### Configure the API
+### 3. Configure Environment Variables
 
-Create a local `.env` file:
+Create a `.env` file in the root directory.
 
-``` env
+Add the backend API URL:
+
+\`\`\`env
 VITE_API_BASE_URL=https://localhost:7252
-```
+\`\`\`
 
-### Start development server
+Replace the URL with the address of your running backend instance.
 
-``` bash
+**Important:** Do not append `/api` to the environment variable. The Axios client automatically appends it.
+
+For example:
+
+\`\`\`env
+VITE_API_BASE_URL=https://your-backend-domain.com
+\`\`\`
+
+### 4. Start the Development Server
+
+\`\`\`bash
 npm run dev
-```
+\`\`\`
 
-### Production build
+The application will be available at the local URL displayed in your terminal.
 
-``` bash
+### 5. Build for Production
+
+\`\`\`bash
 npm run build
-```
+\`\`\`
 
-### Lint
+The optimized production build will be generated inside the `dist` directory.
 
-``` bash
+To preview the production build locally:
+
+\`\`\`bash
+npm run preview
+\`\`\`
+
+### 6. Run Linting
+
+\`\`\`bash
 npm run lint
-```
+\`\`\`
 
-## Timer Design
+---
 
-The timer stores the target end time rather than relying only on
-repeated interval decrements. It calculates remaining time from
-`Date.now()`, allowing the displayed timer to remain synchronized when
-the browser tab is backgrounded or the interval is delayed.
+## 🔌 API Integration
 
-The timer supports:
+The frontend communicates with the backend using Axios.
 
--   Start
--   Pause
--   Resume
--   Stop
--   Skip
--   Multiple work/break cycles
--   Session completion callbacks
--   Logging completed focus time to the backend
+The shared Axios instance is configured in `src/services/api.js`.
 
-## Music Player
+\`\`\`javascript
+import axios from 'axios'
 
-The music player is mounted globally for authenticated application
-pages.
+const api = axios.create({
+  baseURL: \`\${import.meta.env.VITE_API_BASE_URL}/api\`,
+  withCredentials: true,
+})
 
-The YouTube iframe remains mounted while the player is collapsed and is
-hidden using CSS rather than being unmounted. This allows the current
-audio to continue while navigating through the application.
+export default api
+\`\`\`
 
-## Deployment
+The `withCredentials: true` configuration allows authentication cookies to be included in cross-origin requests.
 
-The frontend is deployed on Railway and connected to the `main` branch
-of the GitHub repository.
+The frontend communicates with backend endpoints for:
 
-Production environment variables are configured in Railway.
+| API Module | Responsibility |
+|---|---|
+| Authentication | Registration, login, user details, token refresh, and logout |
+| Tasks | Task CRUD operations, subtasks, and time tracking |
+| Categories | Category creation and management |
+| Pomodoro | Focus session tracking and session history |
 
-## Notes
+For backend implementation details, refer to the [FocusFlow Backend Repository](https://github.com/prithabose31/pomodoro-backend).
 
-Do not commit `.env` or `.env.production` files. The repository's
-`.gitignore` excludes environment files.
+---
+
+## ☁️ Deployment
+
+The frontend and backend are deployed independently.
+
+### Frontend – Vercel
+
+The React application is deployed using Vercel.
+
+Build configuration:
+
+- **Framework:** Vite
+- **Build Command:** `npm run build`
+- **Output Directory:** `dist`
+
+Production environment variable:
+
+\`\`\`env
+VITE_API_BASE_URL=<production-backend-url>
+\`\`\`
+
+### Backend – Railway
+
+The ASP.NET Core Web API is deployed using Railway.
+
+The backend uses Docker for containerization and PostgreSQL for persistent data storage.
+
+Refer to the [Backend Repository](https://github.com/prithabose31/pomodoro-backend) for backend setup and deployment configuration.
+
+### Production Configuration
+
+For successful frontend-backend communication:
+
+- Configure the production backend URL in Vercel.
+- Allow the frontend origin in the backend CORS configuration.
+- Enable credentialed CORS requests.
+- Configure authentication cookies with appropriate Secure and SameSite settings.
+- Keep database credentials and JWT secrets on the backend, never in frontend environment variables.
+
+---
+
+## 🔒 Security Considerations
+
+- Authentication tokens are handled through HTTP-only cookies.
+- Cross-origin API requests include credentials.
+- Production communication should use HTTPS.
+- Sensitive backend credentials must not be exposed in frontend environment variables.
+- Backend CORS policies should allow only trusted frontend origins.
+
+---
+
+## 📖 User Guide
+
+For a more detailed walkthrough of the application's features and functionality, refer to the [User Guide](./USER_GUIDE.md).
+
+---
+
+## 🚧 Future Improvements
+
+Some areas that could be explored in future iterations:
+
+- Automated frontend and integration testing.
+- More detailed productivity analytics.
+- Enhanced keyboard accessibility.
+- Improved offline support and network-error handling.
+- Additional customization options for focus sessions.
+
+---
+
+## 👩‍💻 Author
+
+**Pritha Bose**
+
+- GitHub: [@prithabose31](https://github.com/prithabose31)
+
+---
+
+**Built with React, ASP.NET Core, and PostgreSQL.**
+
+*Focus better. Work smarter. Stay consistent.*
