@@ -7,7 +7,7 @@ This repository contains the React + Vite frontend.
 
 ## Live Application
 
-**Live app:** https://focusflowapp.up.railway.app
+**Live app:** https://pomodoro-frontend-prithabose31.vercel.app
 
 ## Related Repository
 
